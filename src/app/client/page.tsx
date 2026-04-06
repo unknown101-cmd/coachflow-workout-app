@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { PlayCircle, Dumbbell, Calendar, Info } from "lucide-react";
+import { toast } from "sonner";
 
 export default function ClientDashboard() {
   const router = useRouter();
@@ -28,25 +29,30 @@ export default function ClientDashboard() {
   const activeRoutine = routines.find((r: any) => r.status === "ACTIVE") || routines[0];
 
   const handleStartWorkout = async (routine: any) => {
-    const exercises = routine.exercises.map((ex: any) => ({
-      exerciseId: ex.exerciseId,
-      id: ex.exerciseId,
-      name: ex.exerciseName,
-      exerciseName: ex.exerciseName,
-      targetSets: ex.defaultSets,
-      targetReps: ex.targetReps,
-      restTimeSeconds: ex.restTimeSeconds || 60,
-    }));
+    try {
+      const exercises = (routine.exercises || []).map((ex: any) => ({
+        exerciseId: ex.exerciseId || ex.id || "unknown",
+        id: ex.exerciseId || ex.id || "unknown",
+        name: ex.exerciseName || ex.name || "Unknown Exercise",
+        exerciseName: ex.exerciseName || ex.name || "Unknown Exercise",
+        targetSets: ex.defaultSets || 3,
+        targetReps: ex.targetReps || 10,
+        restTimeSeconds: ex.restTimeSeconds || 60,
+      }));
 
-    startWorkout({
-      sessionId: `session-${Date.now()}`,
-      routineId: routine._id,
-      templateName: routine.templateName,
-      exercises,
-      previousRecords: [], // Ghost sets auto loaded in page
-    });
+      startWorkout({
+        sessionId: `session-${Date.now()}`,
+        routineId: routine._id || routine.id || "routine",
+        templateName: routine.templateName || "My Routine",
+        exercises,
+        previousRecords: [],
+      });
 
-    router.push("/client/workout");
+      router.push("/client/workout");
+    } catch (e: any) {
+      console.error("Failed to start workout:", e);
+      toast.error("Failed to start workout: " + e.message);
+    }
   };
 
   return (

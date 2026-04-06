@@ -1,0 +1,34 @@
+[
+  {
+    "_id": "69d0dae720f133e50b9c925e",
+    "clientId": "69d0d39820f133e50b9c9220",
+    "templateId": "69d0da6320f133e50b9c9251",
+    "templateName": "Push Day",
+    "coachId": "69d0d17920f133e50b9c9209",
+    "status": "ACTIVE",
+    "exercises": [
+      {
+        "exerciseId": "69d0d9cc233e3ef048190d74",
+        "exerciseName": "Barbell Bench Press",
+        "order": 1,
+        "defaultSets": 3,
+        "targetReps": 10,
+        "targetRPE": null,
+        "restTimeSeconds": 90
+      },
+      {
+        "exerciseId": "69d0d9cc233e3ef048190d76",
+        "exerciseName": "Cable Crossover",
+        "order": 2,
+        "defaultSets": 3,
+        "targetReps": 10,
+        "targetRPE": null,
+        "restTimeSeconds": 90
+      }
+    ],
+    "assignedDate": "2026-04-04T09:33:27.394Z",
+    "createdAt": "2026-04-04T09:33:27.400Z",
+    "updatedAt": "2026-04-04T09:33:27.400Z",
+    "__v": 0
+  }
+]
